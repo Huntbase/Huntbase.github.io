@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benediktus Mikael Auwdinata · Web Developer</title>
+  <meta name="description"
+    content="Portofolio Benediktus Mikael Auwdinata, Web Developer dengan fokus backend: Laravel, Go, RBAC, dan integrasi API.">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='%23fff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --ink: #141414;
+      --muted: #555555;   /* 7.2:1 on bg */
+      --faint: #707070;   /* 4.7:1 on bg — passes AA for small text */
+      --line: #E6E6E2;
+      --accent: #0F6E4F;  /* 6.1:1 on bg */
+      --amber: #B7791F;
+      --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      --label-col: 168px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      z-index: 10;
+    }
+
+    .skip:focus { top: 16px; }
+
+    /* One container, one left edge for everything */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav ul { display: flex; list-style: none; }
+
+    .nav ul a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .15s ease;
+    }
+
+    .nav ul li:last-child a { padding-right: 0; }
+
+    .nav ul a:hover { color: var(--ink); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 112px 0 80px; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .dot.pulse { animation: pulse 2.4s ease-in-out infinite; }
+    .dot.amber { background: var(--amber); }
+    .dot.gray { background: #9A9A9A; }
+
+    @keyframes pulse { 50% { opacity: .3; } }
+
+    h1 {
+      font-weight: 600;
+      font-size: clamp(34px, 5.2vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 22ch;
+      margin-bottom: 28px;
+      text-wrap: balance;
+    }
+
+    h1 .soft { color: var(--faint); }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 40px;
+      text-wrap: pretty;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--ink);
+      border-radius: 8px;
+      transition: background .2s ease, transform .1s ease;
+    }
+
+    .btn:hover { background: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+      transition: text-decoration-color .15s ease, color .15s ease;
+    }
+
+    .link:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+    .arrow {
+      font-family: var(--mono);
+      font-size: .9em;
+      transition: transform .2s ease;
+    }
+
+    .link:hover .arrow,
+    .btn:hover .arrow { transform: translate(2px, -2px); }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 32px;
+      margin-top: 64px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .facts dt, .facts dd { display: inline; }
+    .facts b { display: inline-block; min-width: 6ch; font-weight: 500; color: var(--faint); }
+
+    /* ---------- Sections: label left, content right ---------- */
+    .block {
+      display: grid;
+      grid-template-columns: var(--label-col) 1fr;
+      gap: 32px;
+      padding: 88px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 8px;
+    }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--faint);
+      padding-top: 4px;
+    }
+
+    .label span { color: var(--ink); margin-right: 6px; }
+
+    /* ---------- Projects ---------- */
+    .projects { list-style: none; }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 176px;
+      gap: 32px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project:first-child { padding-top: 0; }
+    .project:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .p-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .p-meta {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--faint);
+      margin-bottom: 16px;
+    }
+
+    .p-desc {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 20px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .stack li {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .p-side { padding-top: 4px; }
+
+    .shot {
+      display: block;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0F1512;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform .4s ease;
+    }
+
+    .shot:hover img { transform: scale(1.02); }
+
+    .p-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .p-links { display: flex; flex-direction: column; }
+
+    .p-links .link { font-size: 14px; min-height: 36px; }
+
+    /* ---------- Skills ---------- */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 24px;
+    }
+
+    .skills h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .skills ul { list-style: none; }
+
+    .skills li {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-title {
+      font-weight: 600;
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 24ch;
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .contact-title em { font-style: normal; color: var(--accent); }
+
+    .contact-sub {
+      color: var(--muted);
+      max-width: 50ch;
+      margin-bottom: 32px;
+    }
+
+    .mail {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .mail a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+    .mail a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .block { grid-template-columns: 1fr; gap: 28px; padding: 64px 0; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding: 72px 0 64px; }
+      .hero-desc { font-size: 17px; }
+      .facts { margin-top: 48px; flex-direction: column; }
+      .project { grid-template-columns: 1fr; gap: 20px; }
+      .p-status { margin-bottom: 4px; }
+      .p-links { flex-direction: row; flex-wrap: wrap; gap: 0 24px; }
+      .logo .full { display: none; }
+      .nav ul a { padding: 0 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <div class="wrap">
+    <nav class="nav" aria-label="Utama">
+      <a href="#" class="logo">Benediktus<span class="full"> Mikael Auwdinata</span></a>
+      <ul>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <header class="hero">
+        <p class="status"><span class="dot pulse" aria-hidden="true"></span>Terbuka untuk peluang Web Developer</p>
+        <h1>Saya membangun aplikasi web yang tahu <span class="soft">siapa boleh apa, kapan, dan kenapa.</span></h1>
+        <p class="hero-desc">Mahasiswa Sistem Informasi di IBI Kesatuan Bogor. Saya paling senang mengerjakan bagian
+          yang sering dilewati, yaitu alur approval bertahap, hak akses berlapis, dan integrasi API. Pengalaman nyata
+          saya datang dari magang di Dinas Koperasi &amp; UMKM Kota Bogor.</p>
+        <div class="actions">
+          <a href="#proyek" class="btn">Lihat Proyek</a>
+          <a href="#kontak" class="link">Hubungi Saya</a>
+        </div>
+        <dl class="facts">
+          <div><dt><b>Studi</b></dt><dd>Sistem Informasi, IBI Kesatuan</dd></div>
+          <div><dt><b>Fokus</b></dt><dd>Alur kerja · Hak akses · API</dd></div>
+          <div><dt><b>Stack</b></dt><dd>Laravel, Go, React</dd></div>
+        </dl>
+      </header>
+
+      <section class="block" id="proyek" aria-labelledby="proyek-h">
+        <h2 class="label" id="proyek-h"><span>01</span>Proyek</h2>
+        <ol class="projects">
+
+          <li class="project">
+            <div>
+              <h3 class="p-title">Pasar Lokal</h3>
+              <p class="p-meta">Magang di Dinas Koperasi &amp; UMKM Kota Bogor</p>
+              <a class="shot" href="https://pasarlokal.netlify.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="pasar-lokal.jpg" alt="" width="800" height="881" loading="lazy">
+              </a>
+              <p class="p-desc">Direktori 535 tempat belanja di Kota Bogor: 14 pasar tradisional, 2 pasar ber-SNI, dan
+                519 minimarket. Saya membangunnya sendiri selama magang, mulai dari halaman publik dengan pencarian dan
+                detail tiap lokasi sampai panel admin untuk mengelola data produk.</p>
+              <ul class="stack" aria-label="Teknologi">
+                <li>React</li><li>JavaScript</li><li>Netlify</li>
+              </ul>
+            </div>
+            <div class="p-side">
+              <p class="p-status"><span class="dot" aria-hidden="true"></span>Live</p>
+              <div class="p-links">
+                <a class="link" href="https://pasarlokal.netlify.app/" target="_blank" rel="noopener">Live demo <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="link" href="https://github.com/Huntbase/Pasar-Lokal" target="_blank" rel="noopener">Kode sumber <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div>
+              <h3 class="p-title">Warehouse Management System</h3>
+              <p class="p-meta">Proyek akademik, dikerjakan sendiri</p>
+              <a class="shot" href="https://warehousems.freedev.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="warehouse.jpg" alt="" width="800" height="873" loading="lazy">
+              </a>
+              <p class="p-desc">Memindahkan stok antar gudang tidak boleh asal klik. Setiap transfer melewati 6 tahap
+                approval dengan 3 level peran. Tidak ada orang yang bisa mengajukan sekaligus menyetujui permintaannya
+                sendiri, dan aturan ini dijaga oleh policy layer yang terpisah.</p>
+              <ul class="stack" aria-label="Teknologi">
+                <li>Laravel 11</li><li>MySQL</li><li>Bootstrap</li>
+              </ul>
+            </div>
+            <div class="p-side">
+              <p class="p-status"><span class="dot" aria-hidden="true"></span>Live</p>
+              <div class="p-links">
+                <a class="link" href="https://warehousems.freedev.app/" target="_blank" rel="noopener">Live demo <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="link" href="https://github.com/Huntbase/Warehouse-Management-System" target="_blank" rel="noopener">Kode sumber <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div>
+              <h3 class="p-title">Smart Home Energy AI</h3>
+              <p class="p-meta">Proyek akademik, dikerjakan sendiri</p>
+              <p class="p-desc">Chatbot hemat energi dengan backend Go. Model TAPAS membaca data konsumsi listrik lewat
+                Hugging Face Inference API, lalu Phi-3.5 menyusun saran penghematan dalam bentuk percakapan.</p>
+              <ul class="stack" aria-label="Teknologi">
+                <li>Go</li><li>Hugging Face API</li><li>REST</li>
+              </ul>
+            </div>
+            <div class="p-side">
+              <div class="p-links">
+                <a class="link" href="https://github.com/Huntbase/Project-Ahkir-RG" target="_blank" rel="noopener">Kode sumber <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="project">
+            <div>
+              <h3 class="p-title">Pettopia</h3>
+              <p class="p-meta">Kontribusi: login &amp; user testing</p>
+              <p class="p-desc">Aplikasi petshop untuk booking grooming, penjualan produk, dan data hewan. Bagian saya
+                adalah login dan autentikasi, serta pengujian alur pengguna dari awal sampai akhir agar tidak ada
+                langkah yang membingungkan.</p>
+              <ul class="stack" aria-label="Teknologi">
+                <li>PHP</li><li>HTML</li><li>CSS</li>
+              </ul>
+            </div>
+            <div class="p-side">
+              <p class="p-status"><span class="dot gray" aria-hidden="true"></span>Proyek tim</p>
+              <div class="p-links">
+                <a class="link" href="https://github.com/Huntbase/Pettopia-Pet-Shop-Web-Application" target="_blank" rel="noopener">Kode sumber <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+
+      <section class="block" id="skill" aria-labelledby="skill-h">
+        <h2 class="label" id="skill-h"><span>02</span>Skill</h2>
+        <div class="skills">
+          <div>
+            <h3>Backend</h3>
+            <ul><li>Laravel / PHP</li><li>Go (Golang)</li><li>REST API Design</li><li>RBAC</li></ul>
+          </div>
+          <div>
+            <h3>Frontend</h3>
+            <ul><li>React</li><li>JavaScript (ES6+)</li><li>HTML5 / CSS3</li><li>Bootstrap</li></ul>
+          </div>
+          <div>
+            <h3>Database</h3>
+            <ul><li>MySQL</li><li>Desain skema relasional</li><li>State machine modeling</li></ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul><li>Git / GitHub</li><li>Composer / NPM</li><li>Postman</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="kontak" aria-labelledby="kontak-l">
+        <h2 class="label" id="kontak-l"><span>03</span>Kontak</h2>
+        <div>
+          <p class="contact-title">Butuh <em>Web Developer</em> yang peduli pada alur kerja? Mari berdiskusi.</p>
+          <p class="contact-sub">Email adalah cara tercepat untuk menghubungi saya. Ceritakan proyek atau posisi yang
+            Anda tawarkan.</p>
+          <div class="actions">
+            <a href="mailto:benediktus.auwdinata@gmail.com" class="btn">Kirim Email</a>
+            <a href="https://github.com/Huntbase" target="_blank" rel="noopener" class="link">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/benediktus-auwdinata/" target="_blank" rel="noopener" class="link">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="mail">atau salin: <a href="mailto:benediktus.auwdinata@gmail.com">benediktus.auwdinata@gmail.com</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Benediktus Mikael Auwdinata</span>
+      <span>Dibangun dari nol dengan HTML &amp; CSS</span>
+    </footer>
+  </div>
+</body>
+
+</html>
